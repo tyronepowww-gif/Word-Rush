@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Word Rush Reading Lab</title>
+<style>:root{--bg:#f7f7f4;--panel:#fff;--ink:#171916;--muted:#777b75;--line:#e5e6df;--soft:#eff0eb;--accent:#315f50;--accent2:#dce9e1;--bad:#a3483e;--good:#326b4b;--shadow:0 8px 28px rgba(20,30,20,.06)}#scr *{box-sizing:border-box}#scr {margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.45}#scr button,#scr input,#scr select,#scr textarea{font:inherit}#scr button{cursor:pointer;border:0}#scr .app{max-width:920px;margin:auto;padding:20px 18px 44px}#scr .top{display:flex;justify-content:space-between;align-items:center;padding:8px 0 20px;border-bottom:1px solid var(--line)}#scr .brand{font-size:14px;font-weight:800;letter-spacing:.18em}#scr .brand span{font-weight:400;color:var(--muted)}#scr .topmeta{font-size:12px;color:var(--muted)}#scr h1{font-size:clamp(30px,7vw,48px);letter-spacing:-.055em;line-height:1.02;margin:28px 0 8px}#scr .sub{color:var(--muted);margin:0 0 24px}#scr .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}#scr .tab,#scr .secondary,#scr .primary,#scr .quiet{padding:11px 15px;border-radius:12px;font-weight:650;font-size:13px}#scr .tab{background:transparent;color:var(--muted);border:1px solid var(--line)}#scr .tab.active{background:var(--ink);color:white;border-color:var(--ink)}#scr .primary{background:var(--accent);color:white}#scr .secondary{background:var(--soft);color:var(--ink);border:1px solid var(--line)}#scr .quiet{background:transparent;color:var(--muted);border:1px solid var(--line)}#scr button:disabled{opacity:.4;cursor:not-allowed}#scr .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}#scr .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}#scr .panel h2{font-size:16px;margin:0 0 14px;letter-spacing:-.02em}#scr .field{display:grid;gap:7px;margin:12px 0}#scr .field label,#scr .smalllabel{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:750}#scr .field select,#scr .field textarea,#scr .field input[type=text]{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px;background:#fff;color:var(--ink)}#scr textarea{resize:vertical;min-height:110px}#scr .rangeRow{display:flex;justify-content:space-between;align-items:center;gap:12px}#scr .rangeRow strong{font-size:14px;font-variant-numeric:tabular-nums}#scr .field input[type=range]{width:100%;accent-color:var(--accent)}#scr .check{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--muted);margin:12px 0}#scr .check input{accent-color:var(--accent);width:17px;height:17px}#scr .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}#scr .stat{background:var(--soft);border-radius:12px;padding:12px}#scr .stat b{display:block;font-size:22px;letter-spacing:-.04em}#scr .stat span{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}#scr .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}#scr .libraryList{display:grid;gap:8px}#scr .passage{width:100%;text-align:left;padding:12px;border-radius:12px;border:1px solid var(--line);background:white}#scr .passage.selected{border-color:var(--accent);background:var(--accent2)}#scr .passage b{display:block;font-size:13px}#scr .passage span{font-size:11px;color:var(--muted)}#scr #play{display:none}#scr .playtop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0}#scr .eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:750}#scr .reading{min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px 18px;position:relative;overflow:hidden}#scr .reading .word{font-size:clamp(30px,8vw,58px);font-weight:650;letter-spacing:-.045em;line-height:1.18;max-width:100%;overflow-wrap:anywhere}#scr .reading .hint{font-size:11px;color:var(--muted);margin-top:22px}#scr .progress{height:4px;background:var(--soft);border-radius:8px;overflow:hidden;margin-top:14px}#scr .progress>i{display:block;height:100%;width:0;background:var(--accent);transition:width .12s linear}#scr .playstats{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px;margin:12px 2px}#scr .controls{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:18px 0}#scr .controls button{min-width:90px}#scr .notice{font-size:12px;color:var(--muted);text-align:center;margin:8px 0}#scr .question{padding:14px;border:1px solid var(--line);border-radius:14px;margin:12px 0}#scr .question h3{font-size:15px;margin:0 0 12px}#scr .option{display:block;width:100%;text-align:left;padding:11px;margin:7px 0;border-radius:10px;background:var(--soft);color:var(--ink);border:1px solid transparent}#scr .option.chosen{border-color:var(--accent);background:var(--accent2)}#scr .result{padding:18px;border-radius:16px;background:var(--soft);margin-top:16px}#scr .result h2{margin:0 0 8px}#scr .muted{color:var(--muted)}#scr .hidden{display:none!important}#scr .footer{font-size:11px;color:var(--muted);text-align:center;margin:26px 0 0}
+@media(max-width:700px){.grid{grid-template-columns:1fr}#scr .app{padding:14px 13px 34px}#scr .panel{padding:15px}#scr .reading{min-height:235px}#scr .top{padding-bottom:14px}}
+
+body{margin:0;background:var(--bg)}
+#scr .row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:8px}
+#scr .row label{font-size:11px;color:var(--muted);display:grid;gap:4px}
+#scr select,#scr input[type=search]{width:100%;min-width:0;border:1px solid var(--line);border-radius:11px;padding:10px;background:#fff;color:var(--ink)}
+#scr #verses{max-height:340px;overflow:auto;font-family:Georgia,serif;font-size:17px;line-height:1.65;margin-top:12px;border-top:1px solid var(--line)}
+#scr #verses sup{color:var(--accent);font-weight:700}
+#scr #find{display:flex;gap:8px;margin-top:16px}
+#scr #hits{max-height:300px;overflow:auto;display:grid;gap:8px;margin-top:8px}
+@media(max-width:560px){#scr .row{grid-template-columns:1fr 1fr 1fr}#scr .row label:first-child{grid-column:1/-1}}
+@media(max-width:700px){#scr .grid{grid-template-columns:1fr}}</style></head>
+<body><div id="scr">
+<div class="app">
+<header class="top"><div class="brand">WORD RUSH <span>/ READING LAB</span></div><div class="topmeta">LOCAL EDITION · v0.1</div></header>
+<section id="home">
+<h1>Read faster.<br>Understand more.</h1>
+<p class="sub">A focused reading game. Build speed without leaving comprehension behind.</p>
+<div class="stats" id="dashboard">
+ <div class="stat"><b id="bestSpeed">—</b><span>Best WPM</span></div>
+ <div class="stat"><b id="avgAccuracy">—</b><span>Comprehension</span></div>
+ <div class="stat"><b id="sessions">0</b><span>Sessions</span></div>
+</div>
+<section class="panel" style="margin:14px 0">
+ <h2>Bible</h2>
+ <p class="muted" id="bibleStatus" style="font-size:13px" role="status">No Bible loaded yet.</p>
+ <div id="loader"><p style="font-size:13px">Load a Bible file once (.json or .txt). A public-domain translation such as the World English Bible or King James Version works well.</p>
+  <label class="field"><span class="smalllabel">Bible file</span><input type="file" id="file" accept=".json,.txt,.tsv,.csv"></label></div>
+ <div id="reader" class="hidden">
+  <div class="row"><label>Book<select id="book"></select></label><label>Chapter<select id="chapter"></select></label><label>From verse<select id="from"></select></label><label>To verse<select id="to"></select></label></div>
+  <div id="verses"></div>
+  <div class="actions"><button class="primary" id="rush">Speed read this</button><button class="secondary" id="prevCh">← Chapter</button><button class="secondary" id="nextCh">Chapter →</button></div>
+  <form id="find"><input type="search" id="query" placeholder="Search the Bible" aria-label="Search the Bible"><button class="secondary">Search</button></form>
+  <div id="hits"></div>
+  <div class="actions"><button class="quiet" id="bake">Save a copy with this Bible built in</button><button class="quiet" id="replace">Change Bible file</button></div>
+ </div>
+</section>
+<div class="tabs" id="modeTabs">
+ <button class="tab active" data-mode="sprint">Sprint</button><button class="tab" data-mode="endurance">Endurance</button><button class="tab" data-mode="vocabulary">Vocabulary</button>
+</div>
+<div class="grid">
+ <section class="panel">
+  <h2>Reading setup</h2>
+  <div class="field"><label>Choose a passage</label><div class="libraryList" id="library"></div></div>
+  <div class="field"><label>Starting speed</label><div class="rangeRow"><span class="muted">Words per minute</span><strong><span id="wpmLabel">300</span> WPM</strong></div><input id="wpm" type="range" min="100" max="900" step="25" value="300"></div>
+  <div class="field"><label>Presentation style</label><select id="style"><option value="hybrid">Hybrid — alternate words and phrases</option><option value="rsvp">RSVP — one word at a time</option><option value="phrase">Phrase — groups of words</option></select></div>
+  <label class="check"><input id="adaptive" type="checkbox" checked=""> Adaptive speed after comprehension checks</label>
+  <label class="check"><input id="punctuation" type="checkbox" checked=""> Add natural pauses at punctuation</label>
+  <div class="actions"><button class="primary" id="start">Start reading</button><button class="secondary" id="customToggle">Use my own text</button></div>
+ </section>
+ <section class="panel">
+  <h2>How this session works</h2>
+  <p class="muted" style="font-size:13px;margin-top:0">Words appear one at a time, then in short phrases. You answer questions after the passage.</p>
+  <div class="field"><label>Hybrid sequence</label><p style="font-size:13px;margin:0">Sentence 1: single words. Sentence 2: phrase groups. The pattern repeats through the passage.</p></div>
+  <div class="field"><label>Adaptive rule</label><p style="font-size:13px;margin:0">Strong comprehension increases the next challenge gradually. Weak comprehension lowers the pace. You can still change your manual speed between rounds.</p></div>
+  <div class="field"><label>Important</label><p style="font-size:13px;margin:0">Displayed WPM measures presentation pace, not proven reading comprehension. Your question results are tracked separately.</p></div>
+ </section>
+</div>
+<section class="panel hidden" id="customPanel" style="margin-top:14px">
+ <h2>Bring your own reading material</h2><div class="field"><label>Paste a passage</label><textarea id="customText" placeholder="Paste your own text here. Aim for at least 50 words for a useful session."></textarea></div>
+ <div class="actions"><button class="primary" id="useCustom">Use this passage</button><button class="quiet" id="cancelCustom">Cancel</button></div>
+ <p class="notice">Custom text stays in this browser session and is not uploaded.</p>
+</section>
+</section>
+
+<section id="play">
+ <div class="playtop"><div><div class="eyebrow" id="playMode">SPRINT</div><strong id="passageTitle">Passage</strong></div><button class="quiet" id="exit">Exit</button></div>
+ <div class="reading"><div class="eyebrow" id="displayType">WORD STREAM</div><div class="word" id="currentText">Ready?</div><div class="hint" id="displayHint">Press play when you're ready</div></div>
+ <div class="progress"><i id="bar"></i></div>
+ <div class="playstats"><span id="counter">0 / 0 words</span><span id="liveWpm">300 WPM</span><span id="elapsed">00:00</span></div>
+ <div class="controls"><button class="primary" id="playPause">Play</button><button class="secondary" id="slower">− 25 WPM</button><button class="secondary" id="faster">+ 25 WPM</button><button class="quiet" id="restart">Restart</button></div>
+ <p class="notice" id="sessionNote">Hybrid presentation alternates between single words and phrase groups.</p>
+</section>
+
+<section class="panel hidden" id="quizPanel">
+ <div class="eyebrow">COMPREHENSION CHECK</div><h2 id="quizTitle">What did you understand?</h2><div id="questions"></div>
+ <div class="actions"><button class="primary" id="submitQuiz">Submit answers</button></div><div id="results" class="hidden"></div>
+</section>
+<div class="footer">WORD RUSH · Progress is saved locally on this device. Reading performance varies by text, familiarity and attention.</div>
+</div>
+
+
+</div>
+<script type="application/json" id="bible-data"></script>
+<script>
+const PRISTINE=document.documentElement.cloneNode(true);
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id);
+const passages=[
+{id:"gravity",title:"Why Things Fall",category:"Science",level:"Beginner",text:"Gravity is the force of attraction between objects that have mass. On Earth, gravity pulls objects toward the planet's center. When you drop a ball, it accelerates downward because of this attraction. The same force keeps the Moon in orbit around Earth. An orbit is not simply a path through empty space. It is a continuous fall in which forward motion prevents the Moon from striking the planet. Gravity also shapes stars, solar systems, and galaxies.",questions:[["What does gravity do near Earth's surface?",["Pulls objects toward Earth's center","Pushes objects away from Earth","Stops all motion"],0],["Why does the Moon remain in orbit?",["It has no mass","Forward motion combines with gravitational attraction","Earth's atmosphere holds it up"],1],["What else does gravity help shape?",["Only oceans","Only mountains","Stars, solar systems, and galaxies"],2]]},
+{id:"memory",title:"How Memory Changes",category:"Psychology",level:"Intermediate",text:"Memory is not a perfect recording of experience. The brain reconstructs remembered events using stored details, present knowledge, and expectations. Each time a memory is recalled, it can become open to change before being stored again. This process helps people update what they know, but it can also introduce errors. Sleep supports memory consolidation, while repeated practice can make important information easier to retrieve. Effective learning therefore depends not only on exposure, but also on attention, recall, and rest.",questions:[["Is memory a perfect recording?",["Yes, every detail is preserved","No, memories are reconstructed","Only during sleep"],1],["What can happen when a memory is recalled?",["It can become open to change","It is always erased","It becomes permanently exact"],0],["Which combination supports learning?",["Exposure alone","Speed and repetition alone","Attention, recall, and rest"],2]]},
+{id:"history",title:"The Printing Revolution",category:"History",level:"Intermediate",text:"Before movable type spread through Europe, books were copied by hand. Producing a single volume could require months of careful labor. Printing changed the economics of written knowledge. Multiple copies could be made from the same arrangement of type, allowing ideas to travel more widely and consistently. The technology did not make every person literate overnight. Instead, it helped create conditions in which schools, public debate, scientific exchange, and publishing could expand over time.",questions:[["How were many books produced before movable type?",["By machine presses","By hand","By photography"],1],["What changed with printing?",["Copies became easier to reproduce","Books became impossible to preserve","All people became literate immediately"],0],["What is the passage's main point?",["Printing ended education","Printing changed how knowledge could circulate","Handwriting disappeared immediately"],1]]},
+{id:"strategy",title:"The Value of a Good Strategy",category:"Strategy",level:"Advanced",text:"A strong strategy does more than choose an immediate action. It considers how that action changes the options available later. A decision that produces a quick advantage may create a hidden weakness, while a slower choice may preserve flexibility. Good strategists therefore distinguish between progress and position. They ask what an opponent can do next, which resources must be protected, and what information is still missing. The best move is not always the most dramatic one; sometimes it is the move that keeps the greatest number of useful choices open.",questions:[["What does a strong strategy consider?",["Only immediate rewards","How an action changes future options","How dramatic a move looks"],1],["What can a quick advantage create?",["A hidden weakness","Perfect certainty","Unlimited resources"],0],["What is the passage's central lesson?",["Always act first","Choose the most dramatic move","Preserve useful future choices"],2]]},
+{id:"ocean",title:"Life in the Deep Ocean",category:"Discovery",level:"Advanced",text:"Sunlight fades rapidly as depth increases, and below the sunlit zone many ecosystems depend on energy that does not begin with photosynthesis. Near hydrothermal vents, heated water carries dissolved chemicals from the seafloor. Microorganisms use chemical energy to build organic matter, supporting communities of animals adapted to darkness, pressure, and unusual temperatures. These environments show that life can thrive under conditions once considered extreme. They also remind researchers that Earth's biodiversity is not limited to familiar surface habitats.",questions:[["What energy source supports some vent ecosystems?",["Moonlight","Chemical energy","Wind"],1],["What do microorganisms do near vents?",["Use chemicals to build organic matter","Create sunlight","Remove ocean pressure"],0],["What broader idea does the passage illustrate?",["All life needs sunlight","Deep oceans contain no ecosystems","Life can thrive in extreme environments"],2]]}
+];
+let selected=passages[0],mode="sprint",custom=false,customMode=false,queue=[],index=0,timer=null,running=false,startedAt=0,elapsedMs=0,wpm=300,sessionWpm=300,correct=0,answers=[],sessionWords=0,wordStart=0,sessionStart=0;
+let records=(()=>{try{return JSON.parse(localStorage.getItem("wordrush.records")||"[]")}catch(e){return[]}})();
+const save=()=>{try{localStorage.setItem("wordrush.records",JSON.stringify(records.slice(-100)))}catch(e){}};
+function renderDash(){let n=records.length; $("sessions").textContent=n;$("bestSpeed").textContent=n?Math.max(...records.map(r=>r.wpm)):"—";let q=records.filter(r=>r.accuracy!=null);$("avgAccuracy").textContent=q.length?Math.round(q.reduce((a,r)=>a+r.accuracy,0)/q.length)+"%":"—"}
+function renderLibrary(){ $("library").innerHTML="";passages.forEach(p=>{let b=document.createElement("button");b.className="passage"+(selected.id===p.id?" selected":"");b.innerHTML=`<b>${p.title}</b><span>${p.category} · ${p.level} · ${p.text.split(/\s+/).length} words</span>`;b.onclick=()=>{selected=p;custom=false;customMode=false;$("start").textContent="Start reading";renderLibrary()};$("library").append(b)})}
+function splitSentences(text){return (text.match(/[^.!?]+[.!?]?/g)||[text]).map(s=>s.trim()).filter(Boolean)}
+function makeQueue(text,style){let sentences=splitSentences(text),out=[],sentenceNo=0;sentences.forEach(sentence=>{let words=sentence.match(/\S+/g)||[];let phraseMode=style==="phrase"||(style==="hybrid"&&sentenceNo%2===1);if(!phraseMode){words.forEach(word=>out.push({text:word,count:1,kind:"word"}))}else{let size=3;for(let i=0;i<words.length;i+=size){let chunk=words.slice(i,i+size);out.push({text:chunk.join(" "),count:chunk.length,kind:"phrase"})}}sentenceNo++});return out}
+function startSession(){let text=selected.text;if(customMode){text=$("customText").value.trim();if(text.split(/\s+/).length<20){alert("Please enter at least 20 words.");return}selected={id:"custom",title:"My passage",category:"Custom",text,questions:[]}}
+ mode=document.querySelector(".tab.active").dataset.mode;wpm=Number($("wpm").value);sessionWpm=wpm;queue=makeQueue(text,$("style").value);index=0;elapsedMs=0;correct=0;answers=[];sessionWords=text.split(/\s+/).length;running=false;clearTimeout(timer);
+ $("home").style.display="none";$("play").style.display="block";$("quizPanel").classList.add("hidden");$("submitQuiz").disabled=false;$("passageTitle").textContent=selected.title;$("playMode").textContent=mode.toUpperCase();$("currentText").textContent="Ready?";$("displayHint").textContent="Press play when you're ready";$("playPause").textContent="Play";$("bar").style.width="0%";updateStats(); }
+function updateStats(){let done=queue.slice(0,index).reduce((a,x)=>a+x.count,0);$("counter").textContent=`${done} / ${sessionWords} words`;$("liveWpm").textContent=wpm+" WPM";$("bar").style.width=(done/sessionWords*100)+"%";let sec=Math.floor(elapsedMs/1000);$("elapsed").textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0")}
+function delayFor(item){let d=item.count*60000/wpm;if($("punctuation").checked&&/[.!?]$/.test(item.text))d+=Math.min(500,Math.max(120,d*.35));return Math.max(55,d)}
+function showNext(){if(!running)return;if(index>=queue.length){finishReading();return}let item=queue[index];$("currentText").textContent=item.text;$("displayType").textContent=item.kind==="word"?"WORD STREAM":"PHRASE STREAM";$("displayHint").textContent=item.kind==="word"?"Single-word focus":"Read the complete phrase";updateStats();let d=delayFor(item);index++;timer=setTimeout(()=>{elapsedMs=performance.now()-sessionStart;showNext()},d)}
+function togglePlay(){if(running){running=false;clearTimeout(timer);elapsedMs=performance.now()-sessionStart;$("playPause").textContent="Resume";return}running=true;sessionStart=performance.now()-elapsedMs;$("playPause").textContent="Pause";showNext()}
+function finishReading(){running=false;clearTimeout(timer);elapsedMs=performance.now()-sessionStart;updateStats();$("play").style.display="none";$("quizPanel").classList.remove("hidden");renderQuiz()}
+function renderQuiz(){let qs=selected.questions||[];$("questions").innerHTML="";$("results").classList.add("hidden");if(!qs.length){$("quizTitle").textContent="Recall check";$("questions").innerHTML=`<p class="muted">This passage has no prewritten answer key. Write the main idea in your own words, then rate how well you understood it.</p><textarea id="recall" placeholder="The main idea was…"></textarea><div class="field"><label>How well did you understand it?</label><select id="selfRate"><option value="100">Very well</option><option value="75">Mostly</option><option value="50">Partly</option><option value="25">Not very well</option></select></div>`;$("submitQuiz").textContent="Save session";return}
+ $("quizTitle").textContent="Answer "+qs.length+" questions";qs.forEach((q,i)=>{let div=document.createElement("div");div.className="question";div.innerHTML=`<h3>${i+1}. ${q[0]}</h3>`;q[1].forEach((op,j)=>{let b=document.createElement("button");b.className="option";b.textContent=op;b.onclick=()=>{answers[i]=j;div.querySelectorAll(".option").forEach(x=>x.classList.remove("chosen"));b.classList.add("chosen")};div.append(b)});$("questions").append(div)});$("submitQuiz").textContent="Submit answers"}
+function submitQuiz(){let qs=selected.questions||[],accuracy;if(!qs.length){accuracy=Number($("selfRate").value)}else{let got=0;qs.forEach((q,i)=>{if(answers[i]===q[2])got++});accuracy=Math.round(got/qs.length*100)}let elapsed=elapsedMs/1000;let actual=Math.round(sessionWords/(Math.max(elapsed,1)/60));let record={date:new Date().toISOString(),title:selected.title,mode,wpm:sessionWpm,accuracy,elapsed:Math.round(elapsed),words:sessionWords,actualWpm:actual};records.push(record);save();renderDash();$("submitQuiz").disabled=true;$("results").classList.remove("hidden");let adapt= $("adaptive").checked;let next=accuracy>=80?Math.min(900,wpm+25):accuracy<60?Math.max(100,wpm-50):wpm;$("results").innerHTML=`<div class="result"><h2>${accuracy>=80?"Strong comprehension":accuracy>=60?"Developing consistency":"Slow down and reinforce"}</h2><div class="stats"><div class="stat"><b>${accuracy}%</b><span>Comprehension</span></div><div class="stat"><b>${sessionWpm}</b><span>Set WPM</span></div><div class="stat"><b>${actual}</b><span>Passage WPM</span></div></div><p class="muted" style="font-size:13px">Your next suggested speed: <strong>${adapt?next:wpm} WPM</strong>. ${adapt?"Adaptive adjustment is based on this comprehension result.":"Adaptive adjustment is off; your manual speed is unchanged."}</p><p class="muted" style="font-size:12px">Passage WPM is a rough throughput measure, not a validated reading-speed score.</p><button class="primary" id="again">New challenge</button></div>`;$("again").onclick=()=>{ $("submitQuiz").disabled=false;$("quizPanel").classList.add("hidden");$("home").style.display="block";$("wpm").value=adapt?next:wpm;$("wpmLabel").textContent=$("wpm").value;renderDash()}}
+$("wpm").oninput=e=>$("wpmLabel").textContent=e.target.value;
+$("modeTabs").onclick=e=>{let b=e.target.closest("button[data-mode]");if(!b)return;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));mode=b.dataset.mode};
+$("start").onclick=startSession;$("playPause").onclick=togglePlay;
+$("slower").onclick=()=>{wpm=Math.max(100,wpm-25);updateStats()};$("faster").onclick=()=>{wpm=Math.min(900,wpm+25);updateStats()};
+$("restart").onclick=()=>{clearTimeout(timer);running=false;index=0;elapsedMs=0;sessionStart=0;$("playPause").textContent="Play";$("currentText").textContent="Ready?";$("displayHint").textContent="Press play when you're ready";updateStats()};
+$("exit").onclick=()=>{clearTimeout(timer);running=false;$("play").style.display="none";$("home").style.display="block";renderDash()};
+$("submitQuiz").onclick=submitQuiz;
+$("customToggle").onclick=()=>{$("customPanel").classList.remove("hidden");$("customText").focus()};
+$("cancelCustom").onclick=()=>{$("customPanel").classList.add("hidden");customMode=false};
+$("useCustom").onclick=()=>{let text=$("customText").value.trim();if(text.split(/\s+/).length<20){alert("Please enter at least 20 words.");return}selected={id:"custom",title:"My passage",category:"Custom",text,questions:[]};custom=true;customMode=true;$("customPanel").classList.add("hidden");document.querySelectorAll(".passage").forEach(x=>x.classList.remove("selected"));$("start").textContent="Start custom passage"};
+window.WordRush={read(p){selected=p;custom=false;customMode=false;$("start").textContent="Start reading";renderLibrary();startSession();window.scrollTo(0,0)}};
+renderLibrary();renderDash();
+})();
+
+
+const BOOKS="Genesis,Exodus,Leviticus,Numbers,Deuteronomy,Joshua,Judges,Ruth,1 Samuel,2 Samuel,1 Kings,2 Kings,1 Chronicles,2 Chronicles,Ezra,Nehemiah,Esther,Job,Psalms,Proverbs,Ecclesiastes,Song of Solomon,Isaiah,Jeremiah,Lamentations,Ezekiel,Daniel,Hosea,Joel,Amos,Obadiah,Jonah,Micah,Nahum,Habakkuk,Zephaniah,Haggai,Zechariah,Malachi,Matthew,Mark,Luke,John,Acts,Romans,1 Corinthians,2 Corinthians,Galatians,Ephesians,Philippians,Colossians,1 Thessalonians,2 Thessalonians,1 Timothy,2 Timothy,Titus,Philemon,Hebrews,James,1 Peter,2 Peter,1 John,2 John,3 John,Jude,Revelation".split(",");
+const CODES="GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV".split(" ");
+const norm=s=>String(s).toLowerCase().replace(/^iii\s+/,"3 ").replace(/^ii\s+/,"2 ").replace(/^i\s+/,"1 ").replace(/[^a-z0-9]/g,"");
+const LOOK={};BOOKS.forEach((b,i)=>{LOOK[norm(b)]=i;LOOK[norm(CODES[i])]=i});
+Object.assign(LOOK,{psalm:18,songofsongs:21,canticles:21,revelationofjohn:65,exod:1,deut:4,josh:5,judg:6,ezek:25,matt:39,mark:40,john:42,phil:49});
+const clean=t=>String(t).replace(/[{}\[\]¶]/g,"").replace(/\s+/g," ").trim();
+/* Returns {name, books:[{name, chapters:[[verse,...]]}]} */
+function parseBible(raw,filename){
+  const slots=BOOKS.map(n=>({name:n,chapters:[]}));
+  let skipped=0;
+  const add=(b,c,v,t)=>{const i=typeof b==="number"?b:LOOK[norm(b)];c=+c;v=+v;
+    if(!(i>=0&&i<66&&c>=1&&c<=150&&v>=1&&v<=176)){skipped++;return}
+    (slots[i].chapters[c-1]||(slots[i].chapters[c-1]=[]))[v-1]=clean(t)};
+  raw=raw.replace(/^\uFEFF/,"").replace(/\r/g,"");
+  let name=filename.replace(/\.[^.]+$/,"");
+  if(/^\s*[\[{]/.test(raw)){
+    const j=JSON.parse(raw);
+    const list=Array.isArray(j)?j:(j.books||j.verses||j.resultset&&j.resultset.row);
+    if(j.translation&&typeof j.translation==="string")name=j.translation;
+    if(!list)throw new Error("This JSON layout is not one the loader knows.");
+    list.forEach((x,i)=>{
+      if(x.field){add(+x.field[1]-1,x.field[2],x.field[3],x.field[4]);return}
+      if(x.chapters){const nm=x.name||x.book,b=nm&&LOOK[norm(nm)]!==undefined?nm:i;
+        x.chapters.forEach((ch,c)=>{const vs=Array.isArray(ch)?ch:ch.verses;
+          vs.forEach((vv,v)=>typeof vv==="string"?add(b,c+1,v+1,vv):add(b,ch.chapter||c+1,vv.verse||v+1,vv.text))});return}
+      add(x.book_name||x.book,x.chapter,x.verse,x.text);
+    });
+  }else{
+    const line=/^\s*((?:[1-3]|I{1,3})?\s*[A-Za-z][A-Za-z ]*?)\.?\s+(\d+):(\d+)[\s,|]+(.+)$/;
+    let hits=0;
+    raw.split("\n").forEach(l=>{const m=l.match(line);if(m&&LOOK[norm(m[1])]!==undefined){add(m[1],m[2],m[3],m[4].replace(/^"|"$/g,""));hits++}});
+    if(hits<100){ /* Project Gutenberg style: bare "1:1" markers, books in canon order */
+      slots.forEach(s=>s.chapters=[]);
+      const start=raw.indexOf("*** START"),end=raw.indexOf("*** END");
+      const body=raw.slice(start>=0?start:0,end>=0?end:raw.length);
+      const marks=[...body.matchAll(/(\d{1,3}):(\d{1,3})\s/g)];
+      let b=-1;
+      marks.forEach((m,i)=>{if(m[1]==="1"&&m[2]==="1")b++;
+        const t=body.slice(m.index+m[0].length,i+1<marks.length?marks[i+1].index:body.length).split(/\n\s*\n/)[0];
+        if(b>=0)add(b,m[1],m[2],t)});
+      if(b!==65)throw new Error("Could not find all 66 books in this text file.");
+    }
+  }
+  const books=slots.filter(s=>s.chapters.length).map(s=>({name:s.name,chapters:Array.from(s.chapters,c=>Array.from(c||[],v=>v||""))}));
+  if(!books.length)throw new Error("No verses were found in this file.");
+  return {name,books,skipped};
+}
+(()=>{
+const $=id=>document.getElementById(id);
+let bible=null;
+const count=b=>b.books.reduce((a,k)=>a+k.chapters.reduce((x,c)=>x+c.filter(Boolean).length,0),0);
+const db=()=>new Promise((ok,no)=>{const r=indexedDB.open("wordrush",1);r.onupgradeneeded=()=>r.result.createObjectStore("b");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const idb=async(mode,fn)=>{const d=await db();return new Promise((ok,no)=>{const t=d.transaction("b",mode),q=fn(t.objectStore("b"));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error)})};
+const say=m=>$("bibleStatus").textContent=m;
+const opts=(el,arr)=>{el.innerHTML="";arr.forEach(([v,t])=>el.add(new Option(t,v)))};
+const chapter=()=>bible.books[+$("book").value].chapters[+$("chapter").value];
+function fillChapters(){opts($("chapter"),bible.books[+$("book").value].chapters.map((_,i)=>[i,i+1]));fillVerses()}
+function fillVerses(){const n=chapter().map((_,i)=>[i,i+1]);opts($("from"),n);opts($("to"),n);$("to").value=n.length-1;show()}
+function show(){
+  const a=+$("from").value;let z=+$("to").value;if(z<a){z=a;$("to").value=a}
+  const box=$("verses");box.innerHTML="";
+  chapter().slice(a,z+1).forEach((t,i)=>{if(!t)return;const p=document.createElement("p"),s=document.createElement("sup");s.textContent=a+i+1;p.append(s," "+t);box.append(p)});
+  box.scrollTop=0;
+  try{localStorage.setItem("wordrush.place",JSON.stringify([$("book").value,$("chapter").value]))}catch(e){}
+}
+function go(b,c,v){$("book").value=b;fillChapters();$("chapter").value=c;fillVerses();if(v!==undefined){$("from").value=v;$("to").value=v;show()}}
+function step(d){
+  let b=+$("book").value,c=+$("chapter").value+d;
+  if(c<0){if(!b)return;b--;c=bible.books[b].chapters.length-1}
+  else if(c>=bible.books[b].chapters.length){if(b===bible.books.length-1)return;b++;c=0}
+  go(b,c);
+}
+function ready(data){
+  bible=data;$("loader").classList.add("hidden");$("reader").classList.remove("hidden");
+  opts($("book"),bible.books.map((b,i)=>[i,b.name]));
+  let p=[0,0];try{p=JSON.parse(localStorage.getItem("wordrush.place"))||p}catch(e){}
+  if(!bible.books[p[0]]||!bible.books[p[0]].chapters[p[1]])p=[0,0];
+  go(p[0],p[1]);
+  say(`${bible.name}: ${bible.books.length} books, ${count(bible).toLocaleString()} verses.`);
+}
+$("book").onchange=fillChapters;$("chapter").onchange=fillVerses;$("from").onchange=show;$("to").onchange=show;
+$("prevCh").onclick=()=>step(-1);$("nextCh").onclick=()=>step(1);
+$("rush").onclick=()=>{
+  const a=+$("from").value+1,z=+$("to").value+1,all=a===1&&z===chapter().length;
+  const ref=`${bible.books[+$("book").value].name} ${+$("chapter").value+1}${all?"":":"+a+(z>a?"–"+z:"")}`;
+  WordRush.read({id:"bible",title:ref,category:"Bible",level:bible.name,text:chapter().slice(a-1,z).filter(Boolean).join(" "),questions:[]});
+};
+$("find").onsubmit=e=>{
+  e.preventDefault();const q=$("query").value.trim().toLowerCase(),out=$("hits");out.innerHTML="";if(q.length<3){out.textContent="Type at least 3 letters.";return}
+  let n=0;const info=document.createElement("p");info.className="muted";out.append(info);
+  bible.books.forEach((bk,b)=>bk.chapters.forEach((ch,c)=>ch.forEach((t,v)=>{
+    if(!t.toLowerCase().includes(q))return;if(++n>100)return;
+    const btn=document.createElement("button"),ref=document.createElement("b");btn.className="passage";ref.textContent=`${bk.name} ${c+1}:${v+1}`;btn.append(ref,t);
+    btn.onclick=()=>{go(b,c,v);$("reader").scrollIntoView()};out.append(btn);
+  })));
+  info.textContent=n>100?`${n} matches. Showing the first 100.`:`${n} match${n===1?"":"es"}.`;
+};
+$("file").onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;say("Reading file…");
+  try{
+    const data=parseBible(await f.text(),f.name),skipped=data.skipped;delete data.skipped;
+    ready(data);
+    if(skipped)say($("bibleStatus").textContent+` ${skipped} entries outside the 66 books were skipped.`);
+    try{await idb("readwrite",s=>s.put(data,"bible"))}catch(err){say($("bibleStatus").textContent+" This browser would not store it, so save a copy below.")}
+  }catch(err){say("Could not load that file. "+err.message)}
+  e.target.value="";
+};
+$("replace").onclick=()=>$("file").click();
+$("bake").onclick=()=>{
+  const page=PRISTINE.cloneNode(true);
+  page.querySelector("#bible-data").textContent=JSON.stringify(bible).replace(/</g,"\\u003c");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["<!doctype html>\n"+page.outerHTML],{type:"text/html"}));
+  a.download="Word Rush with Bible.html";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+};
+(async()=>{
+  const baked=$("bible-data").textContent.trim();
+  if(baked){ready(JSON.parse(baked));return}
+  try{const saved=await idb("readonly",s=>s.get("bible"));if(saved)ready(saved)}catch(e){}
+})();
+})();
+
+</script></body></html>
